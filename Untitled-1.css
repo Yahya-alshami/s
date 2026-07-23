@@ -1,0 +1,560 @@
+/* =========================================
+        إعدادات عامة
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow:hidden;
+    background:#05060d;
+    color:#fff;
+}
+
+/* =========================================
+        الخلفية
+========================================= */
+
+.background{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top,#3b1d74 0%,transparent 40%),
+    radial-gradient(circle at bottom,#0a6cff 0%,transparent 35%),
+    linear-gradient(135deg,#04040a,#090b19,#111c44,#05060d);
+
+    background-size:300% 300%;
+
+    animation:bgMove 18s ease infinite;
+
+    z-index:-5;
+}
+
+@keyframes bgMove{
+
+0%{
+
+background-position:left top;
+
+}
+
+50%{
+
+background-position:right bottom;
+
+}
+
+100%{
+
+background-position:left top;
+
+}
+
+}
+
+/* =========================================
+        النجوم
+========================================= */
+
+.stars{
+
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-4;
+
+}
+
+.stars::before{
+
+content:"";
+
+position:absolute;
+
+width:2px;
+height:2px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:
+
+80px 40px #fff,
+200px 160px #fff,
+350px 90px #fff,
+470px 210px #fff,
+600px 130px #fff,
+750px 280px #fff,
+920px 110px #fff,
+1100px 180px #fff,
+1300px 250px #fff,
+1500px 120px #fff,
+1700px 300px #fff,
+1900px 100px #fff;
+
+animation:stars 5s linear infinite;
+
+opacity:.8;
+
+}
+
+@keyframes stars{
+
+0%{
+
+transform:translateY(0);
+
+opacity:.4;
+
+}
+
+50%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-40px);
+
+opacity:.4;
+
+}
+
+}
+
+/* =========================================
+        الافتتاحية
+========================================= */
+
+#intro{
+
+position:fixed;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:rgba(0,0,0,.15);
+
+backdrop-filter:blur(8px);
+
+transition:1.2s;
+
+z-index:999;
+
+}
+
+.intro-box{
+
+text-align:center;
+
+}
+
+.small-text{
+
+margin-top:18px;
+
+font-size:20px;
+
+opacity:.85;
+
+letter-spacing:1px;
+
+}
+/* =========================================
+        القلب
+========================================= */
+
+.heart-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.heart-svg{
+    width:180px;
+    height:180px;
+    fill:none;
+    stroke:#ff3d71;
+    stroke-width:18;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+
+    filter:
+        drop-shadow(0 0 10px #ff2d55)
+        drop-shadow(0 0 25px #ff2d55)
+        drop-shadow(0 0 50px #ff2d55);
+
+    stroke-dasharray:1700;
+    stroke-dashoffset:1700;
+
+    animation:
+        drawHeart 4s ease forwards,
+        heartGlow 2s ease-in-out infinite 4s;
+}
+
+@keyframes drawHeart{
+    to{
+        stroke-dashoffset:0;
+        fill:#ff3d71;
+    }
+}
+
+@keyframes heartGlow{
+
+    0%{
+        transform:scale(1);
+        filter:
+        drop-shadow(0 0 10px #ff2d55)
+        drop-shadow(0 0 25px #ff2d55);
+    }
+
+    50%{
+        transform:scale(1.08);
+        filter:
+        drop-shadow(0 0 18px #ff5c8a)
+        drop-shadow(0 0 40px #ff5c8a)
+        drop-shadow(0 0 70px #ff5c8a);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* =========================================
+        اسم سعاد
+========================================= */
+
+#typing{
+
+    margin-top:20px;
+
+    font-size:68px;
+
+    font-weight:900;
+
+    color:white;
+
+    letter-spacing:4px;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 25px #ff7eb3,
+        0 0 55px #ff2d55;
+
+    min-height:90px;
+
+}
+
+/* =========================================
+        زر الدخول
+========================================= */
+
+#enterBtn{
+
+    margin-top:45px;
+
+    padding:18px 55px;
+
+    border:none;
+
+    border-radius:60px;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(135deg,#ff2d55,#ff7eb3,#7d5cff);
+
+    background-size:250% 250%;
+
+    animation:buttonGradient 6s infinite;
+
+    transition:.4s;
+
+    box-shadow:
+        0 0 20px rgba(255,45,85,.5),
+        0 0 50px rgba(125,92,255,.3);
+
+}
+
+#enterBtn:hover{
+
+    transform:translateY(-6px) scale(1.05);
+
+    box-shadow:
+        0 0 25px rgba(255,45,85,.9),
+        0 0 70px rgba(125,92,255,.7);
+
+}
+
+@keyframes buttonGradient{
+
+0%{
+background-position:left;
+}
+
+50%{
+background-position:right;
+}
+
+100%{
+background-position:left;
+}
+}
+/* =========================================
+        الصفحة الرئيسية
+========================================= */
+
+#mainPage{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:60px 20px;
+
+    opacity:0;
+
+    transform:scale(.95);
+
+    transition:1.2s;
+
+}
+
+#mainPage.show{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+/* =========================================
+        الصندوق الزجاجي
+========================================= */
+
+.glass{
+
+    width:min(900px,90%);
+
+    padding:40px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    text-align:center;
+
+    box-shadow:
+        0 0 30px rgba(0,0,0,.35);
+
+}
+
+.glass h2{
+
+    font-size:42px;
+
+    margin-bottom:25px;
+
+    color:#ffd9e8;
+
+}
+
+.glass p{
+
+    font-size:22px;
+
+    line-height:2.2;
+
+    color:#f5f5f5;
+
+}
+
+/* =========================================
+        الفيديوهات
+========================================= */
+
+.videos{
+
+    margin-top:60px;
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:30px;
+
+}
+
+.video-card{
+
+    width:340px;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:.4s;
+
+}
+
+.video-card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+    box-shadow:
+        0 0 25px rgba(255,80,130,.4);
+
+}
+
+.video-card video{
+
+    width:100%;
+
+    display:block;
+
+    background:#000;
+
+}
+
+/* =========================================
+        إخفاء المقدمة
+========================================= */
+
+#intro.hide{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+}
+
+/* =========================================
+        Responsive
+========================================= */
+
+@media(max-width:768px){
+
+#typing{
+
+    font-size:46px;
+
+}
+
+.glass{
+
+    padding:25px;
+
+}
+
+.glass h2{
+
+    font-size:32px;
+
+}
+
+.glass p{
+
+    font-size:18px;
+
+}
+
+.video-card{
+
+    width:95%;
+
+}
+
+#enterBtn{
+
+    width:90%;
+
+    font-size:20px;
+
+}
+
+.heart-svg{
+
+    width:140px;
+
+    height:140px;
+
+}
+
+}
+.particles{
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-3;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-220px);
+opacity:0;
+
+}
+
+}
